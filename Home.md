@@ -80,5 +80,5 @@
 
 1. Modify the blueprint to change mappings between the 'COLLECTION' data model and the CAOM2 data model. If more complicated metadata mappings are required, investigate the use of the --module and --plugin parameters to [caom2gen](https://github.com/opencadc/caom2tools/tree/master/caom2utils).
 
-1. [How To Use caom2gen](https://github.com/opencadc-metadata-curation/collection2caom2/blob/master/test_obs.blueprint).
+1. [How To Use caom2gen](https://github.com/opencadc-metadata-curation/collection2caom2/wiki/How-To-Use-caom2gen).
 
