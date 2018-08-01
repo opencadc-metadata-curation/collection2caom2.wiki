@@ -1,0 +1,31 @@
+# How to Use the Dockerfile in this Repository
+
+In an empty directory, on a host with Docker installed:
+
+1. This is the working directory, so it should probably have some space.
+
+1. Clone this repository into this working directory.
+
+    ```
+    git clone https://github.com/opencadc-metadata-curation/collection2caom2.git
+    ```
+
+1. Make docker-entrypoint.sh executable.
+
+    ```
+    chmod 755 docker-entrypoint.sh
+    ```
+
+1. To build the container image, run this:
+
+    ```
+    docker build -f Dockerfile -t collection ./
+    ```
+
+1. To access the container:
+
+   ```
+   docker run -v <cwd>:/usr/src/app --rm -ti collection /bin/bash
+   ```
+
+1. The caom2-repo or caom2gen commands described [here](https://github.com/opencadc-metadata-curation/collection2caom2/wiki/How-to-create-an-instance-of-a-CAOM2-Observation-from-a-FITS-File) will work from this environment, without running any pip install commands.
