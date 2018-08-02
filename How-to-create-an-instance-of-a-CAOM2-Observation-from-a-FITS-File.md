@@ -49,15 +49,10 @@
 
 1. There should be a file named test_obs.xml in the working directory.
 
-1. Run caom2-repo
+1. Run caom2-repo. There will be no output if the command succeeds.
 
     ```
     caom2-repo create -n --resource-id ivo://cadc.nrc.ca/sc2repo test_obs.xml
-    ```
-
-1. The output from this command should be:
-
-    ```
     ```
 
 1. Everything after this is making refinements to the mapping between file content and CAOM2 instance members. This means issuing 'caom2-repo update' commands, instead of 'caom2-repo create' commands, to make changes on the server. However, caom2-repo is particular about its ids, so after the first successful execution of caom2-repo create, do this:
