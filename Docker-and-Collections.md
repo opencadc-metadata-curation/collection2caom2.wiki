@@ -10,10 +10,10 @@ In an empty directory, on a host with Docker installed:
     git clone https://github.com/opencadc-metadata-curation/collection2caom2.git
     ```
 
-1. Make docker-entrypoint.sh executable.
+1. Change locations to the cloned repository, and make docker-entrypoint.sh executable.
 
     ```
-    chmod 755 docker-entrypoint.sh
+    cd ./collection2caom2 && chmod 755 docker-entrypoint.sh
     ```
 
 1. To build the container image, run this:
