@@ -40,6 +40,8 @@ The blueprint may be constructed as a file provided to caom2gen via a command-li
 
 ## Changing What a Blueprint Looks Like, By Extension
 
+A blueprint may be provided by one of two ways: as a file on disk, or programmatically.
+
 ### File Blueprint Usage
 
     Observation.observationID = ['OBSID'], default = test_obs
