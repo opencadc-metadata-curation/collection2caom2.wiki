@@ -6,7 +6,7 @@
 
 1. This description assumes you have a [CADC account](http://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/auth/request.html).
 
-1. This description uses a collection placeholder 'COLLECTION'. Replace 'COLLECTION' usage in the following commands with the case-sensitive collection of your choice. Permissions are collection specific.
+1. This description uses a collection placeholder 'COLLECTION'. Replace 'COLLECTION' usage in the following commands with the case-sensitive collection of your choice. Permissions required by the caom2-repo command are collection specific.
 
 1. The instance will be created in the [CAOM2 sandbox](http://sc2.canfar.net/search/). If you visit prior to the creation of the first CAOM instance for a collection, that collection will not show in the Collection data train. Even after successful creation of a CAOM instance for a collection, it can take up to one day for the collection to be displayed on the UI.
 
