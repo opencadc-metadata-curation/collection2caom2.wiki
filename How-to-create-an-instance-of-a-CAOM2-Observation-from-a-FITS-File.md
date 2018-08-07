@@ -10,7 +10,7 @@
 
 1. The instance will be created in the [CAOM2 sandbox](http://sc2.canfar.net/search/). If you visit prior to the creation of the first CAOM instance for a collection, that collection will not show in the Collection data train. Even after successful creation of a CAOM instance for a collection, it can take up to one day for the collection to be displayed on the UI.
 
-1. Install the following python dependencies:
+1. Install the following python dependencies, or if you would prefer to use [containers, see here](https://github.com/opencadc-metadata-curation/collection2caom2/wiki/Docker-and-Collections):
 
     ```
     pip install caom2repo
