@@ -71,4 +71,4 @@ certificates use the --cert parameter instead of the -n parameter in all the com
     caom2-repo update -n --resource-id ivo://cadc.nrc.ca/sc2repo test_obs.xml
     ```
 
-1. Go to http://sc2.canfar.net/search, enter 'test_obs' into the 'Observation ID' search field, click search, then click the 'test_obs' link in the 'Obs. ID'. This will display the details of the CAOM2 instance for the 'test_obs'.
+1. Go to http://sc2.canfar.net/search, enter 'test_obs' into the 'Observation ID' search field, click search, then click the 'test_obs' link in the 'Obs. ID'. This will display the details of the CAOM2 instance for the 'test_obs' in a new tab.
