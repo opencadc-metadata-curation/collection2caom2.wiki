@@ -22,9 +22,10 @@
 
     ````
     machine sc2.canfar.net login cadcusername password cadcpassword
+    machine www.canfar.phys.uvic.ca login cadcusername password cadcpassword
     ````
 
-1. The caom2-repo client also supports username/password and X509 certificates. If you want to use X509 certificates use the --cert parameter instead of the -n parameter in all the commands. 
+1. The caom2-repo client also supports username/password and X509 certificates. If you want to use X509 certificates use the --cert parameter instead of the -n parameter in all the commands, and ensure it is not expired. 
 
 1. Test the install. Commands are case-sensitive.
 
