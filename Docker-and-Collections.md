@@ -31,3 +31,32 @@ In an empty directory, on a host with Docker installed:
 1. The caom2-repo or caom2gen commands described [here](https://github.com/opencadc-metadata-curation/collection2caom2/wiki/How-to-create-an-instance-of-a-CAOM2-Observation-from-a-FITS-File) will work from this environment, without running any pip install commands.
 
 1. If using X509 certificates for authorization with CADC, this container has the 'getCert' functionality required to generate a CADC-compatible proxy. Type 'getCert', and you will be prompted for your CADC username and password. This will generate the proxy '/root/.ssl/cadcproxy.pem'. Use this path as the value for any --cert parameters.
+
+# Basic Docker Cleanup Suggestions
+
+Try the following commands, if Docker images are using too much disk space.
+
+1. To check for stopped containers:
+
+   ```
+   docker ps -a
+   ```
+
+1. If the previous command returns something like the following:
+  
+   ```
+   b31adce3040f        omm_run_cli         “./docker-entrypoint…”   6 weeks ago         Exited (0) 6 weeks ago                       omm_run_cli
+   ```
+
+   Do this to remove stopped containers:
+
+   ```
+   docker rm b31adce3040f
+   ```
+
+1. To remove orphaned images:
+
+   ```
+   docker rmi $(docker images -qf "dangling=true")
+   ```
+
