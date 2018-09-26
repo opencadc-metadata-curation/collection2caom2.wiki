@@ -4,7 +4,7 @@ It contains:
 
 * working directory - this is the WORKDIR value on the container. It can change based on a Dockerfile directive, or the docker run command.
 * netrc_filename - this is the name of the netrc file supplied to the container. It must be a fully-qualified name. One of netrc_filename or proxy_filename must have a value.
-* proxy_filename - this is the name of the proxy certificate file supplied to the container. It must be a fully-qualified name. One of netrc_filename or proxy_filename must have a value.
+* proxy_file_name - this is the name of the proxy certificate file supplied to the container. It must be a fully-qualified name. One of netrc_filename or proxy_filename must have a value.
 * resource_id - this identifies which service to use for metadata storage. 'ivo://cadc.nrc.ca/sc2repo' is the default, and will result in entries written to sc2.canfar.net. 'ivo://cadc.nrc.ca/caom2repo' is for modifying the content of production collections.
 * todo_file_name - this is the name of the file containing the list of file ids to process
 * use_local_files
@@ -18,8 +18,11 @@ It contains:
 * success_log_file_name - the filename where successes are written, default is 'success_log.txt'. This file is written in the log_file_directory.
 * failure_log_file_name - the filename where failures are written, default is 'failure_log.txt'. This file is written in the log_file_directory.
 * retry_file_name - the filename where entries are written if there was a failure in 'collection'_run for the entry. This file is written to the log_file_directory.
+* retry_failures - if True, and the expects_retry feature is enabled, the pipeline will retry execution for
+any entries in the retry_file_name.
+* retry_count - the number of times that the pipeline will retry execution for any entries in the retry_file_name. Defaults to 1.
 * stream - set it to 'raw', I think, if using the Task Type 'store'
-* task_types - this controls the work that gets done by the application. The possible options are: 'scrape', 'store', 'ingest', 'modify', 'visit'.
+* task_types - this controls the work that gets done by the application. The possible options are: 'scrape', 'store', 'ingest', 'modify', 'visit', 'remote'.
     * use 'scrape' by itself when you want to test CAOM model observation creation - the output will be written to the working directory
     * use 'scrape', 'modify' when you want to test any model observation augmentation that requires access to the file on disk (e.g. preview generation, footprint generation, time bounds, depending on collection) locally as well
     * use 'store', 'ingest', 'modify' with use_local_files set to True, when you want to store data to CADC from the working directory, as well as create the CAOM model observations, and augment them
@@ -27,6 +30,7 @@ It contains:
     * use 'ingest', 'modify' with use_local_files set to False, when you need to update existing records at CADC
     * use 'store' to update files at CADC, without updating any of the associated metadata
     * use 'visit' to retrieve existing CAOM observation records, update their content without access to data or metadata, and store the result back
+    * use 'remote' when the data is available locally (i.e. use_local_files must be set to True), but not at CADC. Records will be created in the service pointed to by the resource_id value.
 * features: this defines which features will be supported by the application. By default, all features are turned on (set to True). Possible features are:
     * use_file_names - when True, the todo.txt file will be expected to contain file names. When False, the todo.txt file will be expected to contain observation ID values.
     * run_in_airflow - when True, will expect proxy certificate content as a command-line parameter, and does 'collection'_run_single. When False, the command-line parameter for the proxy certificate is expected to be a path to a file.
@@ -40,7 +44,7 @@ It contains:
    # the netrc_filename value must be a fully-qualified name
    netrc_filename: /usr/src/app/test_netrc
    # The proxy_filename must be a fully-qualified name
-   proxy_filename: None
+   proxy_file_name: None
    # operational value is ivo://cadc.nrc.ca/caom2repo
    resource_id: ivo://cadc.nrc.ca/sc2repo
    todo_file_name: todo.txt
