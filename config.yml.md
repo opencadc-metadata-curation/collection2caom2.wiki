@@ -78,4 +78,4 @@ When retrying, the application will:
 1. retry as many times as the 'retry count' in the config.yml file.
 1. the default retry_count will be 3
 1. make a new log directory, in the log directory, with the name logs_{retry_count}. Any failures for the retry execution that need to be logged will be logged here.
-1. in the same working directory, make a new .xml file for the output, with the name {obs_id}.{retry_count}.xml
+1. in the same working directory, make a new .xml file for the output, with the name {obs_id}_{retry_count}.xml
