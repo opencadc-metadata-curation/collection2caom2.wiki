@@ -9,4 +9,4 @@ The ways to tell this tool the work to be done:
         1. as the fully-qualified name with the --todo parameter
 1. provide the files to be processed in the working directory
     1. the config.yml file contains the entries 'use_local_files' set to True, and 'task_types' set appropriately.
-The store task will update files at CADC1. 
+The store task will update files at CADC. 
