@@ -22,6 +22,7 @@ It contains:
 any entries in the retry_file_name.
 * retry_count - the number of times that the pipeline will retry execution for any entries in the retry_file_name. Defaults to 1.
 * stream - set it to 'raw', I think, if using the Task Type 'store'
+* collection - the collection string that shows up in the UI. Will default to 'TEST'.
 * task_types - this controls the work that gets done by the application. The possible options are: 'scrape', 'store', 'ingest', 'modify', 'visit', 'remote'.
     * use 'scrape' by itself when you want to test CAOM model observation creation - the output will be written to the working directory
     * use 'scrape', 'modify' when you want to test any model observation augmentation that requires access to the file on disk (e.g. preview generation, footprint generation, time bounds, depending on collection) locally as well
