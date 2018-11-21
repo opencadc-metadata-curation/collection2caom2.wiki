@@ -1,10 +1,10 @@
-# How to Use the Dockerfile in this Repository
+# How to Use the Dockerfile in a <collection>2caom2 Repository
 
 In an empty directory, on a host with Docker installed:
 
 1. This is the working directory, so it should probably have some space.
 
-1. Clone this repository into this working directory.
+1. Clone the chosen repository into this working directory. Note that where the commands say 'collection', that should be replaced e.g. gem2caom2.
 
     ```
     git clone https://github.com/opencadc-metadata-curation/collection2caom2.git
