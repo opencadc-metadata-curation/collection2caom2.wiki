@@ -5,7 +5,7 @@ It contains:
 * working directory - this is the WORKDIR value on the container. It can change based on a Dockerfile directive, or the docker run command.
 * netrc_filename - this is the name of the netrc file supplied to the container. It must be a fully-qualified name. One of netrc_filename or proxy_filename must have a value.
 * proxy_file_name - this is the name of the proxy certificate file supplied to the container. It must be a fully-qualified name. One of netrc_filename or proxy_filename must have a value.
-* resource_id - this identifies which service to use for metadata storage. 'ivo://cadc.nrc.ca/sc2repo' is the default, and will result in entries written to sc2.canfar.net. 'ivo://cadc.nrc.ca/caom2repo' is for modifying the content of production collections.
+* resource_id - this identifies which service to use for metadata storage. 'ivo://cadc.nrc.ca/sc2repo' is the default, and will result in entries written to sc2.canfar.net. 'ivo://cadc.nrc.ca/ams' is for modifying the content of production collections.
 * todo_file_name - this is the name of the file containing the list of file ids to process
 * use_local_files
     * When False, this will retrieve metadata and data from CADC. 
@@ -46,7 +46,7 @@ any entries in the retry_file_name.
    netrc_filename: /usr/src/app/test_netrc
    # The proxy_filename must be a fully-qualified name
    proxy_file_name: None
-   # operational value is ivo://cadc.nrc.ca/caom2repo
+   # operational value is ivo://cadc.nrc.ca/ams
    resource_id: ivo://cadc.nrc.ca/sc2repo
    todo_file_name: todo.txt
    # values True False
