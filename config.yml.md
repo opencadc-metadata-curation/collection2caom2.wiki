@@ -17,6 +17,8 @@ It contains:
     * When False, has no effect
     * When True:
         * if `use_local_files` is also True, checks that the local version of the file has a later timestamp than the file at CADC before transferring the file for storage at CADC. This affects only the `store` task type.
+* `data_sources` -  If use_local_files is set to True, specify directories in which to search for files. This is a list of directories. It may be a single directory that is the same as the working_directory.
+* `data_source_extensions` - specify a list of the file extensions to be recognized for processing by the pipeline. e.g. '.fits', '.fits.fz', '.hdf5'
 * `logging_level` - set it to one of DEBUG, INFO, WARNING, ERROR, depending on how much output you'd like
 * `log_to_file` - set it to True if you want an entry.log file for each work item
 * `log_file_directory` - set a fully qualified value - log and footprint files will be written here.
@@ -45,8 +47,9 @@ any entries in the retry_file_name.
     * use `store` to update files at CADC, without updating any of the associated metadata. This may be via http, ftp, or if use_local_storage is set to True, it will copy the file from local disk.
     * use `visit` to retrieve existing CAOM observation records, update their content without access to data or metadata, and store the result back
 * `features`: this defines which features will be supported by the application. By default, all features are turned on (set to True). Possible features are:
-    * `use_file_names` - when True, the todo.txt file will be expected to contain file names. When False, the todo.txt file will be expected to contain observation ID values. Set use_urls to True or False in concert with this value.
-    * `use_urls` - when True, the todo.txt file will be be expected to contain URLs for retrieval of files from a location external to CADC. Set use_file_names to True or False in concert with this value.
+    * `use_file_names` - when True, the todo.txt file will be expected to contain file names. When False, the todo.txt file will be expected to contain observation ID values. Set `use_urls` to True or False in concert with this value.
+    * `use_urls` - when True, the todo.txt file will be be expected to contain URLs for retrieval of files from a location external to CADC. Set `use_file_names` to True or False in concert with this value.
+    * `supports_latest_client` when True, will write and read files from CADC's latest storage system.
     * `supports_composite` - when False, will only generate Simple Observations.
     * `supports_catalogs` - when False, will only generate Simple Observations.
     * `expects_retry` - when True, will obey the retry_failures and retry_count configuration values.
