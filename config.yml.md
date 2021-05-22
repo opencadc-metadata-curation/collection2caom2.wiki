@@ -17,7 +17,7 @@ It contains:
     * When False, has no effect
     * When True:
         * if `use_local_files` is also True, checks that the local version of the file has a later timestamp than the file at CADC before transferring the file for storage at CADC. This affects only the `store` task type.
-* `data_sources` -  If use_local_files is set to True, specify directories in which to search for files. This is a list of directories. It may be a single directory that is the same as the working_directory.
+* `data_sources` -  If `use_local_files` is set to True, specify directories in which to search for files. This is a YAML list. It may be a list of length 1, set to the same value as the `working_directory`.
 * `data_source_extensions` - specify a list of the file extensions to be recognized for processing by the pipeline. e.g. '.fits', '.fits.fz', '.hdf5'
 * `logging_level` - set it to one of DEBUG, INFO, WARNING, ERROR, depending on how much output you'd like
 * `log_to_file` - set it to True if you want an entry.log file for each work item
