@@ -58,7 +58,7 @@ any entries in the `retry_file_name`.
     * `supports_catalogs` - when False, will only generate Simple Observations.
     * `expects_retry` - when True, will obey the retry_failures and retry_count configuration values.
 
-# Example `config.yml` file content:
+### Example `config.yml` file content:
    ```
    working_directory: /usr/src/app
    # the netrc_filename value must be a fully-qualified name
@@ -90,7 +90,7 @@ any entries in the `retry_file_name`.
      use_file_names: False
    ```
 
-# Example `state.yml` file content:
+### Example `state.yml` file content:
 
    ```
    bookmarks:
