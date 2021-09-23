@@ -52,6 +52,8 @@ any entries in the `retry_file_name`.
 * `cache_file_name` - metadata that is looked up once can be retrieved from this file. Not all pipelines have a cache file.
 * `storage_inventory_resource_id` - only required if `features.supports_latest_client` is `True`. Possible values are under the heading "storage inventory services" from [here](http://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/reg/#!/Canned_Queries/get_resource_caps).
 * `cleanup_files_when_storing`- when `False` has no effect. When `True` will move files that transferred successfully to CADC to the directory in `cleanup_success_destination`. Files that failed to transfer are moved to `cleanup_failure_destination`. FITS files that are transferred are run through `astropy.io.fits.open().verify('warn')` before transfer. 
+* `cleanup_success_destination` - if `cleanup_files_when_storing` is `True`, files that end in CADC storage with the same md5sum as locally will be moved to this location. If a file already has the same md5sum at CADC, and `store_modified_files_only` is set to `True`, files will also be moved to this location.
+* `cleanup_failure_destination` - if `cleanup_files_when_storing` is `True`, files that fail to be sent to CADC storage will be moved to this location. FITS files that fail `astropy.io.fits.open().verify('warn')` will end up in this location.
 * `features` - this defines which features will be supported by the application. By default, all features are turned on (set to True). Possible features are:
     * `supports_latest_client` when True, will write and read files from CADC's latest storage system.
     * `supports_composite` - when False, will only generate Simple Observations.
