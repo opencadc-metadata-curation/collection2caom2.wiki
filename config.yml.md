@@ -30,6 +30,7 @@ It contains:
 * `retry_failures` - if True, the pipeline will retry execution for
 any entries in the `retry_file_name`.
 * `retry_count` - the number of times that the pipeline will retry execution for any entries in the `retry_file_name`. Defaults to 1.
+* `retry_decay` - - factor applied to how long the application will wait before retrying the entries in the `retries.txt` file. The default delay is 1 minute, so a value of 0.25 for retry_factor will result in a 15 second delay. A value of 10 will result in a 10 minute delay.
 * `rejected_directory` - if the pipeline for the collection tracks known failures, this is the location where the information is persisted. Defaults to `<working_directory>/rejected`
 * `rejected_file_name` - if the pipeline for the collection tracks known failures, this is the file where the information is persisted. Defaults to `rejected.yml`.
 * `progress_file_name` - an on-going log of numbers of entries processed by a pipeline. Defaults to `progress.txt`, and is found in `log_file_directory`.
