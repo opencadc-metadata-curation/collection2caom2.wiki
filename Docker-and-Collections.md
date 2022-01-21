@@ -30,7 +30,7 @@ In an empty directory, on a host with Docker installed:
 
 1. The caom2-repo or caom2gen commands described [here](https://github.com/opencadc-metadata-curation/collection2caom2/wiki/How-to-create-an-instance-of-a-CAOM2-Observation-from-a-FITS-File) will work from this environment, without running any pip install commands.
 
-1. If using X509 certificates for authorization with CADC, this container has the 'getCert' functionality required to generate a CADC-compatible proxy. Type 'getCert', and you will be prompted for your CADC username and password. This will generate the proxy '/root/.ssl/cadcproxy.pem'. Use this path as the value for any --cert parameters.
+1. If using X509 certificates for authorization with CADC, this container has the 'cadc-get-cert' functionality required to generate a CADC-compatible proxy. Type 'cadc-get-cert --help'. `cadc-get-cert` will generate the proxy '/root/.ssl/cadcproxy.pem'. Use this path as the value for any --cert parameters.
 
 # Basic Docker Cleanup Suggestions
 
