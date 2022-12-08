@@ -55,19 +55,14 @@ any entries in the `retry_file_name`.
 * `cleanup_files_when_storing`- when `False` has no effect. When `True` will move files that transferred successfully to CADC to the directory in `cleanup_success_destination`. Files that failed to transfer are moved to `cleanup_failure_destination`. FITS files that are transferred are run through `astropy.io.fits.open().verify('warn')` before transfer. 
 * `cleanup_success_destination` - if `cleanup_files_when_storing` is `True`, files that end in CADC storage with the same md5sum as locally will be moved to this location. If a file already has the same md5sum at CADC, and `store_modified_files_only` is set to `True`, files will also be moved to this location.
 * `cleanup_failure_destination` - if `cleanup_files_when_storing` is `True`, files that fail to be sent to CADC storage will be moved to this location. FITS files that fail `astropy.io.fits.open().verify('warn')` will end up in this location.
-* `features` - this defines which features will be supported by the application. By default, all features are turned on (set to True). Possible features are:
-    * `supports_latest_client` when True, will write and read files from CADC's latest storage system.
-    * `supports_composite` - when False, will only generate Simple Observations.
-    * `supports_catalogs` - when False, will only generate Simple Observations.
-    * `expects_retry` - when True, will obey the retry_failures and retry_count configuration values.
+* `features` - this defines which features will be supported by the application. By default, all features are turned on (set to True). There are currently no feature flags.
+
 
 ### Example `config.yml` file content:
    ```
    working_directory: /usr/src/app
-   # the netrc_filename value must be a fully-qualified name
-   netrc_filename: /usr/src/app/test_netrc
    # The proxy_filename must be a fully-qualified name
-   proxy_file_name: None
+   proxy_file_name: /usr/src/app/cadcproxy.pem
    # operational value is ivo://cadc.nrc.ca/ams
    resource_id: ivo://cadc.nrc.ca/sc2repo
    todo_file_name: todo.txt
@@ -87,10 +82,6 @@ any entries in the `retry_file_name`.
    task_types: 
      - ingest
      - modify
-   features:
-     supports_composite: False
-     run_in_airflow: False
-     use_file_names: False
    ```
 
 ### Example `state.yml` file content:
