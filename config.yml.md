@@ -11,12 +11,12 @@ It contains:
 * `use_local_files`
     * When False, this will retrieve metadata and data to a temporary local location. 
     * When True:
-        * the application will look for files ending in .fits, .fits.gz, .gz, .fits.fz, .fz, .hdf5 in the working directory. 
+        * the application will look for files ending in `data_source_extensions` in the directories listed in `data_sources`. 
         * the md5 checksum for the local file will have to match the md5 checksum for the file stored at CADC. This check is done for the `store` task type.
 * `store_modified_files_only`
     * When False, has no effect
     * When True:
-        * if `use_local_files` is also True, checks that the local version of the file has a md5 checksum than the file at CADC before transferring the file for storage at CADC. This affects only the `store` task type.
+        * if `use_local_files` is also True, checks that the local version of the file has a different md5 checksum than the file at CADC before transferring the file for storage at CADC. This affects only the `store` task type.
 * `data_sources` -  If `use_local_files` is `True`, specify directories in which to search for files. This is a YAML list. It may be a list of length 1, set to the same value as the `working_directory`.
 * `data_source_extensions` - the file extensions to be recognized for processing by the pipeline. e.g. '.fits', '.fits.fz', '.hdf5'. Specify as a YAML list.
 * `recurse_data_sources` - set it to True if the items in `data_sources` have a hierarchy.
