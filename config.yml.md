@@ -19,6 +19,7 @@ It contains:
         * if `use_local_files` is also True, checks that the local version of the file has a different md5 checksum than the file at CADC before transferring the file for storage at CADC. This affects only the `store` task type.
 * `data_sources` -  If `use_local_files` is `True`, specify directories in which to search for files. This is a YAML list. It may be a list of length 1, set to the same value as the `working_directory`.
 * `data_source_extensions` - the file extensions to be recognized for processing by the pipeline. e.g. '.fits', '.fits.fz', '.hdf5'. Specify as a YAML list.
+* `data_source_timeout` - the amount of time in seconds that an http(s) connection will wait for data to transfer before abandoning the attempt. Default is 20 seconds.
 * `recurse_data_sources` - set it to True if the items in `data_sources` have a hierarchy.
 * `source_host` - if different from where the pipeline runs
 * `logging_level` - set it to one of DEBUG, INFO, WARNING, ERROR, depending on how much output you'd like
@@ -26,6 +27,7 @@ It contains:
 * `log_file_directory` - set a fully qualified value - log and footprint files will be written here.
 * `success_log_file_name` - the filename where successes are written, default is `success_log.txt`. This file is written in the log_file_directory.
 * `failure_log_file_name` - the filename where failures are written, default is `failure_log.txt`. This file is written in the log_file_directory.
+* `rate_limit_delay` - time, in seconds, between each http(s) call to a data source. Default is 1.0 seconds.
 * `retry_file_name` - the filename where entries are written if there was a failure in 'collection'_run for the entry. This file is written to the log_file_directory.
 * `retry_failures` - if True, the pipeline will retry execution for
 any entries in the `retry_file_name`.
